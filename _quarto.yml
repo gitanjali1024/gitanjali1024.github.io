@@ -5,19 +5,18 @@ project:
 website:
   title: "Gitanjali Sharma"
   navbar:
-    left:
+    right:
       - href: index.qmd
         text: Home
       - about.qmd
+      - posts.qmd
       - href: resources.qmd
         text: Resources
 
 format:
   html:
-    theme: 
-      light: minty
-      dark: solar
-    css: styles.css
+    theme: styles.scss
+    mainfont: EB Garamond
     toc: true
     page-layout: full
 

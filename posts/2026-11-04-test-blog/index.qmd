@@ -1,0 +1,19 @@
+---
+title: "My first blog post! :)"
+description: "A short description that appears on the listsing page"
+author:
+    - name: Gitanjali Sharma
+        url: https://gitanjali1024.github.io
+        affiliation: Master of Environmental Data Science Program at the Bren School
+        affiliation-url: https://ucsb-meds.github.io
+date: 11-04-2026
+categories: [Quarto, R, MEDS, Geospatial]
+bibliography: references.bib
+citation: 
+    url: https://gitanjali1024.github.io/posts/2026-11-04-test-blog/
+image: ../images/linear-regression.jpeg
+draft: false
+---
+
+Here is where your blog post content begins....
+

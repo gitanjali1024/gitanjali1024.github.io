@@ -1,0 +1,26 @@
+/*-- scss:defaults --*/
+// Import Google Fonts
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Manrope:wght@200..800&display=swap');
+
+//*-- scss rules --*/
+h1, h2 {
+    letter-spacing: 5px
+}
+
+// Colors (define your palette)
+$light-teal: #C4E7D4;
+$grey-teal: #C4DACF;
+$blue: #B9C0DA;
+$purple: #998DA0;
+$dark: #63585E;
+
+// Assign to Quarto Sass variables
+$navbar-bg: $grey-teal; // navbar
+$navbar-fg: $dark; // navbar foreground elements
+$navbar-hl: $blue; // highlight color when hovering over navbar links
+$body-bg: $blue; // page background 
+$body-color: $dark; // page text 
+$footer-bg: $blue
+; // footer 
+$link-color: $purple; // hyperlinks 
+
