@@ -1,6 +1,10 @@
 [
   {
-    "listing": "/posts/posts.html",
-    "items": []
+    "listing": "/posts.html",
+    "items": [
+      "/posts/eaton-palisades-fires/eaton-palisades-fires-blog-2.html",
+      "/posts/texas-blackout-blog/index.html",
+      "/posts/2026-11-04-test-blog/index.html"
+    ]
   }
 ]

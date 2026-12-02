@@ -6,8 +6,11 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Gitanjali Sharma">
+<meta name="dcterms.date" content="2026-12-01">
+<meta name="description" content="Using NASA night-light imagery and OpenStreetMap to estimate how many Houston homes lost power during Winter Storm Uri.">
 
-<title>Blog – Gitanjali Sharma</title>
+<title>Lights Out in Houston: Mapping the February 2021 Blackout from Space – Gitanjali Sharma</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -29,25 +32,23 @@ ul.task-list li input[type="checkbox"] {
 </style>
 
 
-<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../site_libs/quarto-nav/headroom.min.js"></script>
-<script src="../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="../site_libs/quarto-search/fuse.min.js"></script>
-<script src="../site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="../">
-<script src="../site_libs/quarto-listing/list.min.js"></script>
-<script src="../site_libs/quarto-listing/quarto-listing.js"></script>
-<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
-<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/popper.min.js"></script>
-<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../site_libs/quarto-html/anchor.min.js"></script>
-<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
-<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-01827901c02e65cb5f80d40655384f7a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-01827901c02e65cb5f80d40655384f7a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -75,65 +76,7 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<script>
 
-  window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-listing .list');
-    if (!listingTargetEl) {
-      // No listing discovered, do not attach.
-      return; 
-    }
-
-    const options = {
-      valueNames: ['listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
-      
-      searchColumns: ["listing-categories"],
-    };
-
-    window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-listing'] = new List('listing-listing', options);
-
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
-  </script>
-
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
@@ -144,7 +87,7 @@ window.Quarto = {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="../index.html">
+    <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Gitanjali Sharma</span>
     </a>
   </div>
@@ -155,20 +98,19 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../index.html"> 
+    <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../about.html"> 
+    <a class="nav-link" href="../../about.html"> 
 <span class="menu-text">About</span></a>
   </li>  
   <li class="nav-item">
-    <span class="nav-link">
-<span class="menu-text">posts.qmd</span>
-    </span>
+    <a class="nav-link" href="../../posts.html"> 
+<span class="menu-text">Blog</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../resources.html"> 
+    <a class="nav-link" href="../../resources.html"> 
 <span class="menu-text">Resources</span></a>
   </li>  
 </ul>
@@ -182,14 +124,46 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default page-columns page-full">
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-page-left">
-      <h1 class="title">Blog</h1>
-                      </div>
+      <h1 class="title">Lights Out in Houston: Mapping the February 2021 Blackout from Space</h1>
+                  <div>
+        <div class="description">
+          Using NASA night-light imagery and OpenStreetMap to estimate how many Houston homes lost power during Winter Storm Uri.
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">R</div>
+                <div class="quarto-category">Remote Sensing</div>
+                <div class="quarto-category">Spatial Analysis</div>
+                <div class="quarto-category">Environmental Justice</div>
+              </div>
+                  </div>
   </div>
     
-  
+  <div class="quarto-title-meta-author column-page-left">
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-heading">Affiliation</div>
+    
+      <div class="quarto-title-meta-contents">
+      <p class="author"><a href="https://gitanjali1024.github.io">Gitanjali Sharma</a> </p>
+    </div>
+    <div class="quarto-title-meta-contents">
+          <p class="affiliation">
+              <a href="https://ucsb-meds.github.io">
+              Master of Environmental Data Science Program at the Bren School
+              </a>
+            </p>
+        </div>
+    </div>
+
   <div class="quarto-title-meta column-page-left">
 
-      
+        
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">December 1, 2026</p>
+      </div>
+    </div>
     
       
     </div>
@@ -199,8 +173,22 @@ window.Quarto = {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        
-    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(0)</span></div></div></div>
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-question" id="toc-the-question" class="nav-link active" data-scroll-target="#the-question">The question</a></li>
+  <li><a href="#why-it-matters" id="toc-why-it-matters" class="nav-link" data-scroll-target="#why-it-matters">Why it matters</a></li>
+  <li><a href="#the-data" id="toc-the-data" class="nav-link" data-scroll-target="#the-data">The data</a></li>
+  <li><a href="#seeing-the-blackout" id="toc-seeing-the-blackout" class="nav-link" data-scroll-target="#seeing-the-blackout">Seeing the blackout</a></li>
+  <li><a href="#from-darker-to-blacked-out" id="toc-from-darker-to-blacked-out" class="nav-link" data-scroll-target="#from-darker-to-blacked-out">From “darker” to “blacked out”</a></li>
+  <li><a href="#the-result" id="toc-the-result" class="nav-link" data-scroll-target="#the-result">The result</a></li>
+  <li><a href="#caveats" id="toc-caveats" class="nav-link" data-scroll-target="#caveats">Caveats</a></li>
+  <li><a href="#where-this-could-go-next" id="toc-where-this-could-go-next" class="nav-link" data-scroll-target="#where-this-could-go-next">Where this could go next</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
 <!-- main -->
 <main class="content quarto-banner-title-block column-page-left" id="quarto-document-content">
 
@@ -208,16 +196,119 @@ window.Quarto = {
 
 
 
-
-
-
-
-<div class="quarto-listing quarto-listing-container-grid" id="listing-listing">
-<div class="list grid quarto-listing-cols-3">
-
+<section id="the-question" class="level2">
+<h2 class="anchored" data-anchor-id="the-question">The question</h2>
+<p>In February 2021, a series of three winter storms swept across the United States, and pushed record cold deep into Texas. Natural gas wellheads froze, wind turbines stopped functioning, and the state’s grid operator, ERCOT, ordered rolling outages as supply continued to outpace demand. At the peak, roughly 4.5 million Texas homes and businesses were without electricity, many for several days in freezing temperatures.</p>
+<p>Houston, the fourth-largest city in the United States, was among the hardest hit. Millions went without power, and the effect was so extreme that it had the potential to be seen from space.</p>
+<blockquote class="blockquote">
+<p><strong>Question: Can we see the Houston blackout from space, and if so, roughly what areas were most affected, and how many homes lost power?</strong></p>
+</blockquote>
+</section>
+<section id="why-it-matters" class="level2">
+<h2 class="anchored" data-anchor-id="why-it-matters">Why it matters</h2>
+<p>The February 2021 crisis was more than simply an inconvenience. The Texas Department of State Health Services ultimately attributed 246 deaths to the storm, with hypothermia the leading cause, a toll many researchers consider an undercount. Researchers studying the event have argued that the blackout was a cascading failure: cold-weather vulnerabilities in gas production, power generation, and the grid’s isolation from neighboring systems reinforced one another, so a weather event turned into a humanitarian one (Busby et al., 2021). Federal regulators reached a similar conclusion, identifying unprepared generating units and fuel supply problems as the main drivers of the outages (FERC &amp; NERC, 2021).</p>
+<p>Knowing who lost power, and where, is the first step toward asking whether some communities bore more of the burden than others, and toward planning where backup power, warming centers, and grid upgrades are needed most. Satellite data offers a way to answer that question independently of utility records.</p>
+</section>
+<section id="the-data" class="level2">
+<h2 class="anchored" data-anchor-id="the-data">The data</h2>
+<p>This analysis combines three open datasets:</p>
+<ul>
+<li><strong>Night-time lights (NASA VIIRS).</strong> The Visible Infrared Imaging Radiometer Suite aboard the Suomi NPP satellite measures light emitted from Earth’s surface at night. I used the daily <em>Black Marble</em> product (VNP46A1; Román et al., 2018), which records radiance at roughly 500 m resolution. Using two cloud-free nights: <strong>February 7, 2021</strong> (before the storms) and <strong>February 16, 2021</strong> (during the outages).</li>
+<li><strong>Buildings (OpenStreetMap).</strong> Building footprints for the Houston area, filtered to residential types (houses, apartments, detached homes, and untagged buildings).</li>
+<li><strong>Highways (OpenStreetMap).</strong> Motorways, used to screen out areas where a drop in brightness could simply reflect fewer cars on the road.</li>
+</ul>
+</section>
+<section id="seeing-the-blackout" class="level2">
+<h2 class="anchored" data-anchor-id="seeing-the-blackout">Seeing the blackout</h2>
+<p>The first step is to look at radiance. The two maps below show night-time radiance over greater Houston on the same color scale, so any difference in brightness reflects an actual difference in emitted light.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-before-after" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-before-after-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-before-after-1.png" class="img-fluid figure-img" width="1152">
 </div>
-<div class="listing-no-matching d-none">No matching items</div>
-</div></main> <!-- /main -->
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-before-after-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Night-time light radiance over the Houston metro area before (Feb 7) and during (Feb 16) the 2021 winter storm blackouts. Both maps share the same color scale, so darker areas on the right indicate a real loss of light.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The difference is visible even without any analysis: on February 16, the dense glow of central Houston has shrunk, and many of the bright suburbs ringing the city have dimmed or gone dark.</p>
+</section>
+<section id="from-darker-to-blacked-out" class="level2">
+<h2 class="anchored" data-anchor-id="from-darker-to-blacked-out">From “darker” to “blacked out”</h2>
+<p>To turn that visual impression into a number, I followed four steps:</p>
+<ol type="1">
+<li><strong>Subtract the two nights.</strong> For each ~500 m pixel, I calculated how much radiance dropped between February 7 and February 16.</li>
+<li><strong>Set a blackout threshold.</strong> Pixels that lost more than <strong>200 nW cm⁻² sr⁻¹</strong> were classified as blackout areas.</li>
+<li><strong>Remove highways.</strong> Fewer cars on icy roads also means less light, so I excluded everything within <strong>200 m</strong> of a motorway.</li>
+<li><strong>Count homes.</strong> Finally, I counted residential buildings from OpenStreetMap that fall inside the remaining blackout areas.</li>
+</ol>
+<p>The map below shows the result of steps 1–3: the areas that went dark, with highway corridors removed.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-blackout-areas" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-blackout-areas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-blackout-areas-1.png" class="img-fluid figure-img" width="864">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-blackout-areas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Areas where night-time radiance dropped by more than 200 nW cm⁻² sr⁻¹ between Feb 7 and Feb 16, 2021 (red), after removing a 200 m buffer around highways (gray).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="the-result" class="level2">
+<h2 class="anchored" data-anchor-id="the-result">The result</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-blackout-homes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-blackout-homes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-blackout-homes-1.png" class="img-fluid figure-img" width="864">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-blackout-homes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Residential buildings (OpenStreetMap) located inside blackout areas, excluding areas within 200 m of highways.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>By this method, an estimated <strong>157,408 homes</strong> in the Houston metropolitan area lost power during the February 2021 storms. The affected homes are not spread evenly: they cluster in the dense residential neighborhoods surrounding the urban core and in suburban rings where housing is concentrated.</p>
+</section>
+<section id="caveats" class="level2">
+<h2 class="anchored" data-anchor-id="caveats">Caveats</h2>
+<p>This is an estimate, and a few choices shape the number:</p>
+<ul>
+<li><strong>The threshold is is not perfectly accurate</strong> 200 nW cm⁻² sr⁻¹ is a reasonable but somewhat arbitrary cutoff. A lower threshold would sweep in more homes (and more false positives), but a higher one would miss neighborhoods that dimmed but didn’t go fully dark.</li>
+<li><strong>Coarse pixels.</strong> Each VIIRS pixel covers roughly 500 m × 500 m – if any part of a pixel crossed the decrease threshold, every home in it is counted even if some kept power.</li>
+<li><strong>Using only two nights</strong> Comparing a single “before” and “after” image can’t fully account for differences in clouds, snow cover, moonlight, or atmospheric conditions, all of which affect measured brightness. Snow on the ground in particular reflects light and may have masked some outages.</li>
+<li><strong>Highway exclusion cuts both ways.</strong> Removing everything within 200 m of a motorway avoids counting traffic changes as blackouts, but it could also drop some homes that lost power.</li>
+<li><strong>OpenStreetMap is incomplete.</strong> Building coverage varies by neighborhood, so some areas may be undercounted just because fewer buildings are mapped.</li>
+</ul>
+</section>
+<section id="where-this-could-go-next" class="level2">
+<h2 class="anchored" data-anchor-id="where-this-could-go-next">Where this could go next</h2>
+<p>The most important follow-up is to ask who lost power. Joining these blackout areas with U.S. Census data on income, race, and age would show whether outages fell disproportionately on already-vulnerable communities, a central question for environmental justice. Other improvements would include using several nights before and after the storm to smooth out noise, testing how sensitive the estimate is to the threshold, and validating against utility outage records where they’re available.</p>
+<p>Even with its limitations, this analysis shows how Houston was affected by this ERCOT energy crisis, and offers evidence for communities to push for a grid that isn’t so vulnerable to failure.</p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<p>Busby, J. W., Baker, K., Bazilian, M. D., Gilbert, A. Q., Grubert, E., Rai, V., Rhodes, J. D., Shidore, S., Smith, C. A., &amp; Webber, M. E. (2021). Cascading risks: Understanding the 2021 winter blackout in Texas. <em>Energy Research &amp; Social Science, 77</em>, 102106. https://doi.org/10.1016/j.erss.2021.102106</p>
+<p>Federal Energy Regulatory Commission &amp; North American Electric Reliability Corporation. (2021). <em>The February 2021 Cold Weather Outages in Texas and the South Central United States.</em> https://www.ferc.gov/media/february-2021-cold-weather-outages-texas-and-south-central-united-states-ferc-nerc-and</p>
+<p>Texas Department of State Health Services. (2021). <em>February 2021 Winter Storm-Related Deaths – Texas.</em> https://www.dshs.texas.gov/news/updates.shtm</p>
+<p>Román, M. O., Wang, Z., Sun, Q., Kalb, V., Miller, S. D., Molthan, A., et al.&nbsp;(2018). NASA’s Black Marble nighttime lights product suite. <em>Remote Sensing of Environment, 210</em>, 113–143. https://doi.org/10.1016/j.rse.2018.03.017</p>
+<p>NASA LAADS DAAC. VNP46A1 — VIIRS/NPP Daily Gridded Day Night Band 500m Linear Lat Lon Grid Night. https://ladsweb.modaps.eosdis.nasa.gov/</p>
+<p>OpenStreetMap contributors. (2021). OpenStreetMap data extracts via Geofabrik. https://www.openstreetmap.org</p>
+
+
+</section>
+
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
