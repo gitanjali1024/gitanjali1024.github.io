@@ -170,8 +170,6 @@ For each ~500 m pixel, I subtracted the February 16 radiance from the February 7
 
 # Positive values = pixel lost light between Feb 7 and Feb 16
 blackout <- day1 - day2
-
-blackout
 ```
 
 ### Step 2: Set a blackout threshold
