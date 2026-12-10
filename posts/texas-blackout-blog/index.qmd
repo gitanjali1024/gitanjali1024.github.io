@@ -30,7 +30,7 @@ Houston, the fourth-largest city in the United States, was among the hardest hit
 
 ## Why it matters
 
-The February 2021 crisis was more than an inconvenience. The Texas Department of State Health Services ultimately attributed 246 deaths to the storm, with hypothermia the leading cause, a toll many researchers consider an undercount. Researchers studying the event have argued that the blackout was a cascading failure: cold-weather vulnerabilities in gas production, power generation, and the grid's isolation from neighboring systems reinforced one another, so a weather event turned into a humanitarian one (Busby et al., 2021). Federal regulators reached a similar conclusion, identifying unprepared generating units and fuel supply problems as the main drivers of the outages (FERC & NERC, 2021).
+The February 2021 crisis was catastrophic. The Texas Department of State Health Services ultimately attributed 246 deaths to the storm, with hypothermia the leading cause, a toll many researchers consider an undercount. Researchers studying the event have argued that the blackout was a cascading failure: cold-weather vulnerabilities in gas production, power generation, and the grid's isolation from neighboring systems reinforced one another, so a weather event turned into a humanitarian one (Busby et al., 2021). Federal regulators reached a similar conclusion, identifying unprepared generating units and fuel supply problems as the main drivers of the outages (FERC & NERC, 2021).
 
 Knowing who lost power, and where, is the first step toward asking whether some communities bore more of the burden than others, and toward planning where backup power, warming centers, and grid upgrades are needed most. Satellite data offers a way to answer that question independently of utility records.
 
@@ -53,7 +53,6 @@ library(tidyverse)
 library(sf)
 library(stars)
 library(tmap)
-library(maptiles)
 ```
 
 The OpenStreetMap layers are large, so I use SQL queries to read in only the features I need: motorways from the roads layer, and residential (or untagged) buildings from the buildings layer.
@@ -206,7 +205,7 @@ blackout_vect <- st_as_sf(blackout) |>
 
 Highways are some of the brightest features in a night-time image, and much of that light comes from vehicle headlights rather than fixed lighting. During the storm, icy roads and stay-at-home orders kept far fewer cars on the road, so highway corridors would get darker even where the power stayed on. Left in, they would show up as false blackouts.
 
-To screen them out, I buffered every motorway by **200 m** and removed those corridors from the blackout areas. Two hundred meters covers the road itself plus the lit shoulders and interchanges, while staying narrow relative to a 500 m VIIRS pixel, so it removes the traffic signal without discarding whole neighborhoods.
+To screen them out, I buffered every motorway by **200 m** and removed those corridors from the blackout areas. Two hundred meters covers the road itself plus the lit shoulders and interchanges, while staying narrow relative to a 500 m VIIRS pixel, so it removes the traffic signal but leaves the neighborhoods relatively intact.
 
 ```{r}
 #| label: step3-highways
@@ -221,30 +220,6 @@ blackout_no_hwy <- st_difference(blackout_vect, roads_buffer)
 
 ```
 
-The map below shows the result of steps 1–3: the areas that went dark, with highway corridors removed.
-
-
-
-```{r}
-#| label: fig-blackout-areas
-#| fig-cap: "Areas where night-time radiance dropped by more than 200 nW cm⁻² sr⁻¹ between Feb 7 and Feb 16, 2021 (red), after removing a 200 m buffer around highways (gray)."
-#| fig-width: 9
-#| fig-height: 7
-
-tm_shape(blackout_no_hwy) +
-  tm_basemap("OpenStreetMap") +
-  tm_polygons(fill = blackout_col, col = NA) +
-  tm_shape(roads_buffer) +
-  tm_polygons(fill = buffer_col, col = NA) +
-  tm_add_legend(type = "polygons",
-                labels = c("Blackout area", "Excluded highway buffer"),
-                fill = c(blackout_col, buffer_col),
-                col = NA) +
-  tm_title("Where the lights went out") +
-  tm_scalebar(position = c("left", "bottom")) +
-  tm_compass(position = c("right", "top"))
-
-```
 
 ### Step 4: Count homes
 
