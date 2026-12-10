@@ -157,7 +157,7 @@ tmap_arrange(map_before, map_after, nrow = 1)
 
 The difference is visible even without any analysis: on February 16, the dense glow of central Houston has shrunk, and many of the bright suburbs ringing the city have dimmed or gone dark.
 
-## From "darker" to "blacked out"
+## How many homes actually lost power?
 
 To turn that visual impression into a number, I followed four steps.
 
@@ -202,7 +202,6 @@ blackout_vect <- st_as_sf(blackout) |>
   st_crop(houston_bbox) |>
   st_transform(crs = "EPSG:3083")
 
-blackout_vect
 ```
 
 ### Step 3: Remove highways
@@ -222,7 +221,6 @@ roads_buffer <- roads |>
 
 blackout_no_hwy <- st_difference(blackout_vect, roads_buffer)
 
-blackout_no_hwy
 ```
 
 The map below shows the result of steps 1–3: the areas that went dark, with highway corridors removed.
