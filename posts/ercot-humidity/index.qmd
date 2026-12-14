@@ -74,8 +74,8 @@ $H_A: \beta_3 \neq 0$ (the effect of temperature on demand depends on dew point)
 ```{r}
 #| label: read-data
 
-ercot   <- read_csv("data/ercot_demand_2025.csv")
-weather <- read_csv("data/weather_2025.csv")
+ercot   <- read_csv("posts/ercot-humidity/data/ercot_demand_2025.csv")
+weather <- read_csv("posts/ercot-humidity/data/weather_2025.csv")
 
 all_data <- left_join(ercot, weather, by = join_by(datetime)) |>
   mutate(local_time = with_tz(datetime, "America/Chicago"),
