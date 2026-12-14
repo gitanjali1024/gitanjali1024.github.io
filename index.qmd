@@ -14,6 +14,7 @@ about:
           href: https://github.com/gitanjali1024
 ---
 
-This is where my bio will go!
+Hi I'm Gita! 
 
+I'm an environmental data scientist interested in how we produce, use and manage energy, and in how data can help build a cleaner, more reliable energy system. I'm currently pursuing a Master of Environmental Data Science at UC Santa Barbara's Bren School and work at the California Energy Commission.
 

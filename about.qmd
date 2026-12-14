@@ -2,8 +2,14 @@
 title: "About"
 ---
 
-Hi! I'm Gita, a masters student studying Environmental Data Science at the Bren School.
+## About me
 
-In my undergrad I studied Environmental Science at UCLA, with a concentration in Environmental Systems and Society. I've always been interested in the intersection of data science and the environment, and in my undergrad I worked with the Center on Biological Diversity to analyze data on thousands of idle oil and gas wells across the state of California. Using idle well management plans, I assessed operator compliance regarding plugging and abandoning wells, particularly in state designated Health Protection Zones.
+I'm an environmental data scientist interested in the energy transition and how we can build an energy system that is clean, reliable, and affordable. I'm currently pursuing a Master of Environmental Data Science at the Bren School at UC Santa Barbara, after earning a B.S. in Environmental Science from UCLA.
 
-I'm also very passionate about energy and decarbonization, and since 2023 I've worked at the California Energy Commission on the Demand Side Grid Support Program, an initiative to improve California’s grid reliability, particularly during extreme weather events. Both of these experiences have led me to pursue a masters in environmental data science, where I hope to improve my programming and data science skills and more effectively solve the energy and environmental issues I'm passionate about
+Since 2023, I've worked at the California Energy Commission on the Demand Side Grid Support (DSGS) program, which incentivizes electric customers to reduce electricity demand or provide backup generation when the grid is under strain. The program sits at the intersection of data, infrastructure, and policy, and my work has given me a firsthand look at how these pieces come together. I support participant payment calculations, analyze the location and capacity of reliability resources, and help communicate the program's goals and impacts to the public.
+
+My research has explored environmental issues from a different angle. With the Center for Biological Diversity, I studied California's idle oil and gas wells: wells that have stopped producing but have not been permanently sealed. I reviewed years of operator management plans to evaluate the effectiveness of state oversight and used spatial analysis to examine where these wells are located in relation to homes and communities. This project involved turning a large, complex regulatory dataset into maps and actionable recommendations. Earlier, as an undergraduate, I led a field ecology project studying campus wildlife, where I gained experience designing research, collecting field data, and building statistical models in R.
+
+At Bren, I'm building on these experiences through coursework in statistical modeling, machine learning, and geospatial analysis using R and Python. This website showcases some of my work, including mapping power outages to assess their impacts and using regression analysis to explore how temperature and humidity interact in predicting electricity demand. I'm interested in opportunities across the energy sector, particularly in grid planning, demand forecasting, decarbonization, and energy policy, where I can use data to help inform decisions and support a more sustainable energy system.
+
+Outside of work, I'm usually climbing or spending time outdoors, sometimes both! I coached youth rock climbing for nearly four years and served as president of the UCLA Climbing Team.
