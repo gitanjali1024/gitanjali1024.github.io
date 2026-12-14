@@ -1,7 +1,13 @@
 ---
 title: "Does humidity make temperature drive electricity demand harder? Evidence from ERCOT, 2025"
-author: "Gitanjali"
-date: last-modified
+description: "Using linear regression to assess the interaction between humidity and temperature's effect on demand on hot and cold days"
+author:
+  - name: Gitanjali Sharma
+    url: https://gitanjali1024.github.io
+    affiliation: Master of Environmental Data Science Program at the Bren School
+    affiliation-url: https://ucsb-meds.github.io
+date: "2026-12-11"
+categories: [R, Statistics, Regression, Energy]
 format:
   html:
     toc: true

@@ -7,7 +7,7 @@ author:
     affiliation: Master of Environmental Data Science Program at the Bren School
     affiliation-url: https://ucsb-meds.github.io
 date: 2026-12-01
-categories: [R, Remote Sensing, Spatial Analysis, Environmental Justice]
+categories: [R, Remote Sensing, Spatial Analysis, Environmental Justice, Energy]
 image: preview.png
 format:
   html:
